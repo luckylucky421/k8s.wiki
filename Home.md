@@ -42,3 +42,4 @@
 
 ## 2.1 kubernetes架构
    kubernetes的物理架构是master/node模式,架构图如下所示
+![](https://raw.githubusercontent.com/wiki/luckylucky421/k8s/kubernetes架构.png)
