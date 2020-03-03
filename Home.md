@@ -41,4 +41,5 @@
    识别和认证
 
 ## 2.1 kubernetes架构
-   k8s的物理结构是master/node模式,架构图如下所示
+   kubernetes的物理架构是master/node模式,架构图如下所示
+![](‪C:\Users\Lenovo\Desktop\kubernetes架构.png)
