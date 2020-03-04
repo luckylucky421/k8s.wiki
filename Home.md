@@ -60,7 +60,6 @@ glusterfs，ceph/块级别的存储，cephfs/文件系统级别的存储
 
 ## 2.1 kubernetes架构
 kubernetes的物理架构是master/node模式，master一般是三个节点或者五个节点做高可用，根据集群规模来定，master高可用指的是对apiserver做高可用或者对master的物理节点做高可用，node可以有多个节点，专门用来部署应用的，架构图如下所示：
-![](‪C:\Users\Lenovo\Desktop\kubernetes架构.png)
 
 ## 2.2 kubernetes核心组件
 
