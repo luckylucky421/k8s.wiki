@@ -62,22 +62,26 @@ glusterfs，ceph/块级别的存储，cephfs/文件系统级别的存储
 根据访问的流量压力，可以实现pod的水平扩容和缩减，达到秒级扩容，让pod始终处于满足业务正常运行时所需的数量即可，避免了资源的浪费。
 
 ## 2.1 kubernetes架构
-kubernetes的物理架构是master/node模式，架构图如下所示
- 
-master一般是三个节点或者五个节点做高可用，根据集群规模来定，master高可用指的是对apiserver做高可用或者对master的物理节点做高可用，node可以有多个节点，专门用来部署应用的。
+kubernetes的物理架构是master/node模式，master一般是三个节点或者五个节点做高可用，根据集群规模来定，master高可用指的是对apiserver做高可用或者对master的物理节点做高可用，node可以有多个节点，专门用来部署应用的。
+
 ## 2.2 kubernetes核心组件
+
 ### 2.2.1 master节点组件
-apiserver：提供了资源操作的唯一入口，并提供认证、授权、访问控制、API注册和发现等机制，负责接收、解析、处理请求。
-scheduler：调度器，负责资源的调度，按照预定的调度策略将Pod调度到相应的机器上。
+apiserver：提供了资源操作的唯一入口，并提供认证、授权、访问控制、API注册和发现等机制，负责接收、解析、处理请求；
+scheduler：调度器，负责资源的调度，按照预定的调度策略将Pod调度到相应的机器上；
 kube-controller-manager：控制器，负责维护集群的状态，检查pod的健康状态，比如故障检测、自动扩展、滚动更新等一些操作；
-etcd：etcd是一个key/value形式的键值存储，保存了整个kubernetes集群的状态，在kubernetes中使用etcd时，需要对etcd做备份，保证高可用；整个kubernetes系统中一共有两个服务需要用到etcd用来协同和存储配置，分别是：
-（1）网络插件calico、对于其它网络插件也需要用到etcd存储网络的配置信息
-（2）kubernetes本身，包括各种对象的状态和元信息配置
-注意：网络插件操作etcd使用的是v2的API，而kubernetes操作etcd使用的v3的API，所以在下面我们执行etcdctl的时候需要设置ETCDCTL_API环境变量，该变量默认值为2，表示使用v2版本的api，v3表示使用v3版本的api
-docker：是一个容器引擎，用于运行容器
+docker：是一个容器引擎，用于运行容器；
+etcd：etcd是一个key/value形式的键值存储，保存了整个kubernetes集群的状态，在kubernetes中使用etcd时，需要对etcd做备份，保证高可用，整个kubernetes系统中一共有两个服务需要用到etcd用来协同和存储配置，分别是：
+```
+（1）网络插件calico、对于其它网络插件也需要用到etcd存储网络的配置信息；
+（2）kubernetes本身，包括各种对象的状态和元信息配置。
+```
+```
+注意：网络插件操作etcd使用的是v2的API，而kubernetes操作etcd使用的v3的API，所以在下面我们执行etcdctl的时候需要设置ETCDCTL_API环境变量，该变量默认值为2，表示使用v2版本的api，v3表示使用v3版本的api。
+```
 ### 2.2.2 node节点（工作节点）组件
-kubelet：负责与master节点的apiserver进行通信的，接收到客户的请求，进行创建Pod，管理Pod，启动pod等相关操作
-kube-proxy：k8s代理，是在群集中的每个节点上运行的网络代理，kube-proxy负责请求转发，一旦发现了某一个Service关联的Pod信息发生了改变（如IP、Port等），由Kube-Proxy就会把变化后的service转换成IPVS或IPtables规则中，完成对后端pod的负载均衡
+kubelet：负责与master节点的apiserver进行通信的，接收到客户的请求，进行创建Pod，管理Pod，启动pod等相关操作；
+kube-proxy：k8s代理，是在群集中的每个节点上运行的网络代理，kube-proxy负责请求转发，一旦发现了某一个Service关联的Pod信息发生了改变（如IP、Port等），由Kube-Proxy就会把变化后的service转换成IPVS或IPtables规则中，完成对后端pod的负载均衡；
 docker：是一个容器引擎，用于运行容器
 ### 2.2.3 附加组件
 coredns：k8s1.11之前使用的是kubedns，1.11之后才有coredns，coredns是一个DNS服务器，能够为 Kubernetes services提供 DNS记录
