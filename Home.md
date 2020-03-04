@@ -80,12 +80,13 @@ kubernetes的物理架构是master/node模式，master一般是三个节点或�
 注意：网络插件操作etcd使用的是v2的API，而kubernetes操作etcd使用的v3的API，所以在下面我们执行etcdctl的时候需要设置ETCDCTL_API环境变量，该变量默认值为2，表示使用v2版本的api，v3表示使用v3版本的api。
 ```
 ### 2.2.2 node节点（工作节点）组件
-kubelet：负责与master节点的apiserver进行通信的，接收到客户的请求，进行创建Pod，管理Pod，启动pod等相关操作；
-kube-proxy：k8s代理，是在群集中的每个节点上运行的网络代理，kube-proxy负责请求转发，一旦发现了某一个Service关联的Pod信息发生了改变（如IP、Port等），由Kube-Proxy就会把变化后的service转换成IPVS或IPtables规则中，完成对后端pod的负载均衡；
-docker：是一个容器引擎，用于运行容器
+1. kubelet：负责与master节点的apiserver进行通信的，接收到客户的请求，进行创建Pod，管理Pod，启动pod等相关操作。
+2. kube-proxy：k8s代理，是在群集中的每个节点上运行的网络代理，kube-proxy负责请求转发，一旦发现了某一个Service关联的Pod信息发生了改变（如IP、Port等），由Kube-Proxy就会把变化后的service转换成IPVS或IPtables规则中，完成对后端pod的负载均衡。
+3. docker：是一个容器引擎，用于运行容器。
+
 ### 2.2.3 附加组件
-coredns：k8s1.11之前使用的是kubedns，1.11之后才有coredns，coredns是一个DNS服务器，能够为 Kubernetes services提供 DNS记录
-dashboard： k8s的web界面，通过这个界面可以对k8s资源进行操作
-Ingress Controller ：七层负载均衡控制器，可以创建nginx或者traefik这种七层负载应用，实现域名和https访问
-prometheus+alertmanager+grafana：监控组件
-efk：日志采集组件
+1. coredns：k8s1.11之前使用的是kubedns，1.11之后才有coredns，coredns是一个DNS服务器，能够为 Kubernetes services提供 DNS记录
+2. dashboard： k8s的web界面，通过这个界面可以对k8s资源进行操作
+3. Ingress Controller ：七层负载均衡控制器，可以创建nginx或者traefik这种七层负载应用，实现域名和https访问
+4. prometheus+alertmanager+grafana：监控组件
+5. efk：日志采集组件
