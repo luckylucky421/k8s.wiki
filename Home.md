@@ -67,11 +67,11 @@ kubernetes的物理架构是master/node模式，master一般是三个节点或�
 ## 2.2 kubernetes核心组件
 
 ### 2.2.1 master节点组件
-apiserver：提供了资源操作的唯一入口，并提供认证、授权、访问控制、API注册和发现等机制，负责接收、解析、处理请求；
-scheduler：调度器，负责资源的调度，按照预定的调度策略将Pod调度到相应的机器上；
-kube-controller-manager：控制器，负责维护集群的状态，检查pod的健康状态，比如故障检测、自动扩展、滚动更新等一些操作；
-docker：是一个容器引擎，用于运行容器；
-etcd：etcd是一个key/value形式的键值存储，保存了整个kubernetes集群的状态，在kubernetes中使用etcd时，需要对etcd做备份，保证高可用，整个kubernetes系统中一共有两个服务需要用到etcd用来协同和存储配置，分别是：
+1. apiserver：提供了资源操作的唯一入口，并提供认证、授权、访问控制、API注册和发现等机制，负责接收、解析、处理请求。
+2. scheduler：调度器，负责资源的调度，按照预定的调度策略将Pod调度到相应的机器上。
+3. kube-controller-manager：控制器，负责维护集群的状态，检查pod的健康状态，比如故障检测、自动扩展、滚动更新等一些操作。
+4. docker：是一个容器引擎，用于运行容器。
+5. etcd：etcd是一个key/value形式的键值存储，保存了整个kubernetes集群的状态，在kubernetes中使用etcd时，需要对etcd做备份，保证高可用，整个kubernetes系统中一共有两个服务需要用到etcd用来协同和存储配置，分别是：
 ```
 （1）网络插件calico、对于其它网络插件也需要用到etcd存储网络的配置信息；
 （2）kubernetes本身，包括各种对象的状态和元信息配置。
